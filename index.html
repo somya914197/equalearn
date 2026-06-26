@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EqualLearn AI | SDG 4 Education Equity Web App</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#667085;--line:#e5e7eb;
+      --primary:#2563eb;--primary2:#7c3aed;--green:#16a34a;--yellow:#d97706;--red:#dc2626;--darkred:#7f1d1d;
+      --shadow:0 14px 35px rgba(15,23,42,.08);--r:20px;
+    }
+    *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(circle at 0 0,#dbeafe 0,transparent 28%),var(--bg);color:var(--ink)}
+    header{background:linear-gradient(135deg,#1e3a8a,#7c3aed);color:#fff;padding:28px 20px 34px}
+    .wrap{max-width:1200px;margin:auto}.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}.hero h1{margin:0 0 8px;font-size:34px}.hero p{margin:0;color:#e0e7ff;line-height:1.55}.sdg{font-weight:900;font-size:56px;border:2px solid rgba(255,255,255,.35);border-radius:24px;padding:18px 22px;background:rgba(255,255,255,.12)}
+    nav{margin-top:-22px}.tabs{display:flex;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--shadow)}
+    .tab{border:0;background:#f8fafc;color:#334155;padding:11px 14px;border-radius:13px;font-weight:800;cursor:pointer}.tab.active{background:linear-gradient(135deg,var(--primary),var(--primary2));color:#fff}.tab:hover{filter:brightness(.98)}
+    main{padding:22px 20px 42px}.section{display:none}.section.active{display:block}.grid{display:grid;gap:16px}.kpi{grid-template-columns:repeat(4,minmax(170px,1fr))}.two{grid-template-columns:1.2fr .8fr}.three{grid-template-columns:repeat(3,1fr)}
+    .card{background:rgba(255,255,255,.96);border:1px solid rgba(226,232,240,.95);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}.card h2,.card h3{margin:0 0 12px}.card p{color:var(--muted);line-height:1.6}.small{font-size:12px;color:var(--muted)}
+    .kpicard .label{font-size:13px;color:var(--muted)}.kpicard .num{font-size:36px;font-weight:950;margin:8px 0 4px}.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.right{justify-content:flex-end}.split{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+    button,.btn{border:1px solid var(--line);background:#fff;color:#111827;border-radius:12px;padding:10px 13px;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;font-family:inherit}.primary{border:0;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary2))}.danger{background:#fef2f2;border-color:#fecaca;color:#b91c1c}.success{background:#ecfdf5;border-color:#bbf7d0;color:#047857}.warnbtn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+    input,select,textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;font:inherit;color:var(--ink)}label{display:block;font-weight:800;margin-bottom:6px;font-size:13px}.form{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.span2{grid-column:span 2}.span4{grid-column:1/-1}textarea{min-height:88px;resize:vertical}
+    table{width:100%;border-collapse:collapse;min-width:980px}.tablebox{overflow:auto;border:1px solid var(--line);border-radius:16px;background:#fff}th,td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#f8fafc;color:#475569;font-size:12px;text-transform:uppercase;letter-spacing:.03em}tr:hover td{background:#f8fbff}
+    .pill{display:inline-flex;align-items:center;border-radius:999px;font-size:12px;font-weight:900;padding:6px 10px;border:1px solid transparent}.low{background:#ecfdf5;color:#047857;border-color:#bbf7d0}.mid{background:#fffbeb;color:#92400e;border-color:#fde68a}.high{background:#fef2f2;color:#b91c1c;border-color:#fecaca}.crit{background:#7f1d1d;color:white;border-color:#991b1b}.info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+    .barbg{height:9px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin-top:7px}.bar{height:100%;border-radius:999px;background:#16a34a}.bar.midbar{background:#d97706}.bar.highbar{background:#dc2626}.bar.critbar{background:#7f1d1d}
+    .chartrow{display:grid;grid-template-columns:110px 1fr 50px;gap:10px;align-items:center;margin:10px 0}.chartbar{height:22px;background:#eef2ff;border-radius:999px;overflow:hidden}.chartbar span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2563eb,#7c3aed)}
+    .profile{display:grid;grid-template-columns:320px 1fr;gap:16px}.avatar{width:70px;height:70px;border-radius:22px;background:linear-gradient(135deg,#bfdbfe,#ddd6fe);display:grid;place-items:center;font-size:30px;font-weight:950;color:#1d4ed8}.profiletop{display:flex;gap:13px;align-items:center}.risknum{font-size:58px;font-weight:950;line-height:1}.factor{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.rec{padding:12px 13px;margin:8px 0;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:14px;line-height:1.55}.timeline{border-left:4px solid #bfdbfe;padding-left:12px;margin:10px 0}.report{white-space:pre-wrap;background:#0f172a;color:#e5e7eb;border-radius:18px;padding:18px;min-height:420px;line-height:1.65}.notice{background:#fffbeb;border:1px solid #fde68a;color:#78350f;border-radius:14px;padding:12px;line-height:1.55}.toast{position:fixed;right:18px;bottom:18px;background:#111827;color:white;border-radius:14px;padding:12px 14px;box-shadow:var(--shadow);display:none}.toast.show{display:block}.hide{display:none!important}.upload{position:relative;overflow:hidden}.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}.footer{margin-top:18px;color:#64748b;text-align:center;font-size:12px}
+    @media(max-width:900px){.hero,.kpi,.two,.three,.form,.profile{grid-template-columns:1fr}.sdg{display:none}.span2,.span4{grid-column:1}.tabs{overflow:auto}.tab{white-space:nowrap}}
+    @media print{header,nav,.actions,.no-print,button{display:none!important}main{padding:0}.section{display:none!important}#report{display:block!important}.card{box-shadow:none;border:1px solid #ddd}.report{background:white;color:#111;border:1px solid #ddd}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <h1>EqualLearn AI Dashboard</h1>
+        <p>เว็บแอปวิเคราะห์ผู้เรียนรายบุคคลเพื่อความเท่าเทียมทางการศึกษา ตาม SDG 4<br>ตรวจจับความเสี่ยง เรียนไม่ทัน ขาดเรียน ส่งงานไม่ครบ และแนะนำแผนช่วยเหลือเฉพาะบุคคล</p>
+      </div>
+      <div class="sdg">SDG 4</div>
+    </div>
+  </header>
+
+  <nav class="wrap no-print">
+    <div class="tabs">
+      <button class="tab active" data-tab="dashboard">🏠 Dashboard</button>
+      <button class="tab" data-tab="data">👥 ข้อมูลผู้เรียน</button>
+      <button class="tab" data-tab="student">🔎 วิเคราะห์รายคน</button>
+      <button class="tab" data-tab="help">🧩 แผนช่วยเหลือ</button>
+      <button class="tab" data-tab="report">📄 รายงานประกวด</button>
+      <button class="tab" data-tab="model">🤖 โมเดล AI</button>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="dashboard" class="section active">
+      <div class="split" style="margin-bottom:14px">
+        <div><h2 style="margin:0">ภาพรวมความเสี่ยงด้านการเรียนรู้</h2><p class="small">ใช้ข้อมูลการเข้าเรียน การส่งงาน คะแนน การเข้าใช้งาน และสุขภาวะ เพื่อคำนวณ Equity Risk Score</p></div>
+        <div class="actions"><button class="primary" onclick="loadDemo()">✨ โหลดข้อมูลตัวอย่าง</button><button onclick="saveAll()">💾 บันทึก</button><button class="danger" onclick="clearAll()">ล้างข้อมูล</button></div>
+      </div>
+      <div class="grid kpi">
+        <div class="card kpicard"><div class="label">ผู้เรียนทั้งหมด</div><div class="num" id="kTotal">0</div><div class="small">คน</div></div>
+        <div class="card kpicard"><div class="label">เสี่ยงสูง/วิกฤต</div><div class="num" id="kRisk">0</div><div class="small">ต้องช่วยเหลือก่อน</div></div>
+        <div class="card kpicard"><div class="label">เข้าเรียนเฉลี่ย</div><div class="num" id="kAttend">0%</div><div class="small">เป้าหมาย ≥ 85%</div></div>
+        <div class="card kpicard"><div class="label">คะแนนเฉลี่ย</div><div class="num" id="kScore">0</div><div class="small">จาก 100 คะแนน</div></div>
+      </div>
+      <br>
+      <div class="grid two">
+        <div class="card"><div class="split"><h3>กราฟระดับความเสี่ยง</h3><span class="pill info">Explainable AI</span></div><div id="riskChart"></div></div>
+        <div class="card"><h3>รายชื่อที่ควรติดตามก่อน</h3><div id="priority"></div></div>
+      </div>
+      <br>
+      <div class="grid three">
+        <div class="card"><h3>ปัจจัยเสี่ยงที่พบบ่อย</h3><div id="factors"></div></div>
+        <div class="card"><h3>ผลการช่วยเหลือ</h3><div id="helpSummary"></div></div>
+        <div class="card"><h3>จุดเด่นสำหรับการแข่งขัน</h3><p>เป็น MVP ที่ใช้ได้จริง มีข้อมูลเข้า โมเดลคำนวณความเสี่ยง แสดงผลลัพธ์ วางแผนช่วยเหลือ และสร้างรายงานสำหรับ Proposal / Poster ได้ทันที</p><button class="primary" onclick="makeReport();showTab('report')">สร้างรายงาน</button></div>
+      </div>
+    </section>
+
+    <section id="data" class="section">
+      <div class="card">
+        <div class="split"><div><h2>เพิ่ม/จัดการข้อมูลผู้เรียน</h2><p class="small">กรอกข้อมูล 1 คน แล้วกดบันทึก ระบบจะคำนวณความเสี่ยงอัตโนมัติ</p></div><div class="actions"><button onclick="loadDemo()">โหลดตัวอย่าง</button><button class="upload">นำเข้า CSV<input type="file" accept=".csv" onchange="importCSV(event)"></button><button onclick="exportCSV()">ส่งออก CSV</button></div></div>
+        <div class="form">
+          <div class="span2"><label>ชื่อผู้เรียน</label><input id="name" placeholder="เช่น ด.ช.ตัวอย่าง"></div>
+          <div><label>ชั้น/ห้อง</label><input id="room" placeholder="เช่น ม.4/1"></div>
+          <div><label>กลุ่มช่วยเหลือ</label><select id="support"><option>ทั่วไป</option><option>ขาดโอกาสทางเศรษฐกิจ</option><option>อินเทอร์เน็ตไม่พร้อม</option><option>อ่านไม่คล่อง</option><option>เด็กย้ายเข้า/ต่างภาษา</option><option>ต้องการการดูแลพิเศษ</option></select></div>
+          <div><label>เข้าเรียน (%)</label><input id="attend" type="number" min="0" max="100" value="85"></div>
+          <div><label>ส่งงาน (%)</label><input id="assign" type="number" min="0" max="100" value="80"></div>
+          <div><label>คะแนนเฉลี่ย</label><input id="score" type="number" min="0" max="100" value="70"></div>
+          <div><label>เข้าเว็บ/สัปดาห์</label><input id="login" type="number" min="0" max="20" value="3"></div>
+          <div><label>งานล่าช้า (ชิ้น)</label><input id="late" type="number" min="0" max="20" value="1"></div>
+          <div><label>สุขภาวะ/แรงจูงใจ 1-5</label><input id="well" type="number" min="1" max="5" value="3"></div>
+          <div class="span2"><label>Pre-test</label><input id="pre" type="number" min="0" max="100" value="40"></div>
+          <div class="span2"><label>Post-test</label><input id="post" type="number" min="0" max="100" value="60"></div>
+          <div class="span4"><label>หมายเหตุ</label><textarea id="note" placeholder="เช่น ขาดเรียนช่วงเช้า ไม่มีอินเทอร์เน็ตที่บ้าน ต้องการใบงานแบบ offline"></textarea></div>
+          <input id="editId" type="hidden">
+        </div>
+        <br>
+        <div class="actions"><button class="primary" onclick="addStudent()">💾 บันทึกผู้เรียน</button><button onclick="resetForm()">ล้างฟอร์ม</button><button onclick="downloadTemplate()">ดาวน์โหลด CSV Template</button></div>
+      </div>
+      <br>
+      <div class="card">
+        <div class="split"><h3>ตารางผู้เรียน</h3><div class="actions"><input id="search" placeholder="ค้นหาชื่อ/ห้อง/หมายเหตุ" oninput="render()" style="width:260px"><select id="riskFilter" onchange="render()" style="width:190px"><option value="all">ทุกระดับความเสี่ยง</option><option value="critical">วิกฤต</option><option value="high">สูง</option><option value="medium">ปานกลาง</option><option value="low">ต่ำ</option></select></div></div>
+        <div class="tablebox"><table><thead><tr><th>ผู้เรียน</th><th>ชั้น</th><th>เข้าเรียน</th><th>ส่งงาน</th><th>คะแนน</th><th>เข้าเว็บ</th><th>Risk</th><th>คำแนะนำ</th><th>จัดการ</th></tr></thead><tbody id="rows"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="student" class="section">
+      <div class="split"><h2>วิเคราะห์รายบุคคล</h2><div class="actions"><select id="studentSelect" onchange="renderProfile()" style="width:320px"></select><button class="success" onclick="quickHelp()">สร้างแผนช่วยเหลือจากคนนี้</button></div></div><br>
+      <div class="profile">
+        <div class="card" id="profileCard"></div>
+        <div class="card"><h3>ปัจจัยที่ทำให้เสี่ยง</h3><div id="profileFactors"></div><h3 style="margin-top:16px">คำแนะนำเฉพาะบุคคล</h3><div id="profileRecs"></div><h3 style="margin-top:16px">ประวัติการช่วยเหลือ</h3><div id="profileTimeline"></div></div>
+      </div>
+    </section>
+
+    <section id="help" class="section">
+      <div class="card">
+        <h2>บันทึก Intervention / แผนช่วยเหลือ</h2>
+        <div class="form">
+          <div class="span2"><label>ผู้เรียน</label><select id="helpStudent"></select></div>
+          <div><label>ประเภท</label><select id="helpType"><option>ติวเสริมรายบุคคล</option><option>เพื่อนช่วยเพื่อน</option><option>ติดต่อผู้ปกครอง</option><option>ให้สื่อ Offline</option><option>ปรับใบงานตามระดับ</option><option>ให้คำปรึกษา</option></select></div>
+          <div><label>วันที่</label><input id="helpDate" type="date"></div>
+          <div><label>ผู้รับผิดชอบ</label><input id="owner" placeholder="ครู/ที่ปรึกษา"></div>
+          <div><label>สถานะ</label><select id="status"><option>วางแผน</option><option>กำลังดำเนินการ</option><option>ติดตามผลแล้ว</option></select></div>
+          <div><label>ผลลัพธ์</label><select id="outcome"><option value="0">ยังไม่ประเมิน</option><option value="1">ดีขึ้นเล็กน้อย</option><option value="2">ดีขึ้นชัดเจน</option><option value="-1">ยังไม่ดีขึ้น</option></select></div>
+          <div class="span4"><label>รายละเอียด</label><textarea id="helpNote" placeholder="เช่น นัดติว 20 นาทีหลังเลิกเรียน และเตรียมใบงานระดับง่ายให้"></textarea></div>
+        </div><br>
+        <div class="actions"><button class="primary" onclick="addHelp()">บันทึกแผนช่วยเหลือ</button><button onclick="exportHelpCSV()">ส่งออก Intervention CSV</button></div>
+      </div><br>
+      <div class="card"><h3>รายการแผนช่วยเหลือทั้งหมด</h3><div class="tablebox"><table><thead><tr><th>วันที่</th><th>ผู้เรียน</th><th>ประเภท</th><th>ผู้รับผิดชอบ</th><th>สถานะ</th><th>ผลลัพธ์</th><th>รายละเอียด</th><th>จัดการ</th></tr></thead><tbody id="helpRows"></tbody></table></div></div>
+    </section>
+
+    <section id="report" class="section">
+      <div class="card">
+        <div class="split"><div><h2>รายงานสรุปสำหรับส่งประกวด</h2><p class="small">กดสร้างรายงาน แล้วคัดลอกไปใช้ใน Abstract / Proposal / Poster ได้</p></div><div class="actions"><button class="primary" onclick="makeReport()">สร้างรายงาน</button><button onclick="copyReport()">คัดลอก</button><button onclick="window.print()">พิมพ์/PDF</button></div></div>
+        <div id="reportText" class="report">กด “สร้างรายงาน” เพื่อสรุปผลจากข้อมูลในระบบ</div>
+      </div>
+    </section>
+
+    <section id="model" class="section">
+      <div class="grid two">
+        <div class="card"><h2>หลักการทำงานของ AI/ML Concept</h2><p>ต้นแบบนี้ใช้แนวคิด <b>Dropout / Learning Risk Prediction</b> โดยคำนวณ Risk Score 0–100 จากปัจจัยหลัก 6 ด้าน แล้วแปลงเป็นระดับความเสี่ยง ต่ำ ปานกลาง สูง และวิกฤต</p><div class="notice"><b>หมายเหตุ:</b> เวอร์ชันประกวดนี้เป็น MVP ที่ใช้ rule-based ML concept และ explainable scoring เพื่อให้สาธิตได้ทันที หากมีข้อมูลย้อนหลังจริง สามารถต่อยอดเป็น Logistic Regression, Random Forest หรือ XGBoost ได้</div></div>
+        <div class="card"><h2>สูตรคะแนนความเสี่ยง</h2><p>Risk = 25% ขาดเรียน + 20% ส่งงานไม่ครบ + 25% คะแนนต่ำ + 10% เข้าเว็บน้อย + 10% งานล่าช้า + 10% สุขภาวะต่ำ</p><ul><li>ต่ำ: 0–39</li><li>ปานกลาง: 40–59</li><li>สูง: 60–79</li><li>วิกฤต: 80–100</li></ul></div>
+      </div><br>
+      <div class="card"><h2>ตัวชี้วัดที่ใช้ในการแข่งขัน</h2><div class="grid three"><div class="notice">คะแนน Pre-test/Post-test เพิ่มขึ้น</div><div class="notice">จำนวนผู้เรียนเสี่ยงที่ถูกตรวจพบเร็ว</div><div class="notice">อัตราส่งงานและเข้าเรียนดีขึ้นหลังช่วยเหลือ</div></div></div>
+    </section>
+
+    <div class="footer">EqualLearn AI · Education Equity Web App · ใช้งานได้แบบไฟล์ HTML เดี่ยว ไม่ต้องต่ออินเทอร์เน็ต</div>
+  </main>
+  <div id="toast" class="toast"></div>
+
+<script>
+var students=[]; var helps=[]; var currentTab='dashboard';
+var LS_ST='equallearn_students_v2'; var LS_HP='equallearn_helps_v2';
+function byId(id){return document.getElementById(id)}
+function clamp(v,min,max){v=Number(v); if(isNaN(v)) v=0; return Math.max(min,Math.min(max,v))}
+function avg(a){return a.length?a.reduce(function(x,y){return x+Number(y||0)},0)/a.length:0}
+function pct(v){return Math.round(v)+'%'}
+function uid(){return 'id'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function toast(m){var t=byId('toast');t.textContent=m;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+function today(){return new Date().toISOString().slice(0,10)}
+function scoreRisk(s){
+  var parts=[];
+  var a=100-clamp(s.attend,0,100); parts.push({key:'attendance',label:'ขาดเรียน/มาเรียนไม่สม่ำเสมอ',value:a,raw:pct(s.attend)});
+  var as=100-clamp(s.assign,0,100); parts.push({key:'assignment',label:'ส่งงานไม่ครบ',value:as,raw:pct(s.assign)});
+  var sc=100-clamp(s.score,0,100); parts.push({key:'score',label:'คะแนนต่ำ',value:sc,raw:Math.round(s.score)+'/100'});
+  var lg=(1-Math.min(clamp(s.login,0,20),5)/5)*100; parts.push({key:'login',label:'เข้าใช้งานระบบน้อย',value:lg,raw:s.login+' ครั้ง/สัปดาห์'});
+  var lt=Math.min(clamp(s.late,0,20)/8,1)*100; parts.push({key:'late',label:'งานล่าช้า',value:lt,raw:s.late+' ชิ้น'});
+  var wb=(5-clamp(s.well,1,5))/4*100; parts.push({key:'wellbeing',label:'สุขภาวะ/แรงจูงใจต่ำ',value:wb,raw:s.well+'/5'});
+  var risk=a*.25+as*.20+sc*.25+lg*.10+lt*.10+wb*.10;
+  risk=Math.round(clamp(risk,0,100));
+  var level='low', label='ต่ำ', cls='low';
+  if(risk>=80){level='critical';label='วิกฤต';cls='crit'} else if(risk>=60){level='high';label='สูง';cls='high'} else if(risk>=40){level='medium';label='ปานกลาง';cls='mid'}
+  parts.sort(function(x,y){return y.value-x.value});
+  return {score:risk,level:level,label:label,cls:cls,parts:parts};
+}
+function riskPill(r){return '<span class="pill '+r.cls+'">'+r.label+' · '+r.score+'</span>'}
+function bar(v,cls){return '<div class="barbg"><div class="bar '+(cls||'')+'" style="width:'+clamp(v,0,100)+'%"></div></div>'}
+function recs(s){var r=scoreRisk(s), p=r.parts, out=[];
+  for(var i=0;i<p.length;i++){
+    if(p[i].value<35) continue;
+    if(p[i].key==='attendance') out.push('ติดต่อผู้เรียน/ผู้ปกครองเพื่อหาสาเหตุการขาดเรียน และจัดระบบติดตามรายสัปดาห์');
+    if(p[i].key==='assignment') out.push('แบ่งงานเป็นชิ้นเล็กลง พร้อมกำหนดเป้าหมายส่งงาน 1–2 ชิ้นต่อสัปดาห์');
+    if(p[i].key==='score') out.push('จัดติวเสริมรายบุคคล 20 นาที และให้แบบฝึกระดับพื้นฐานก่อนกลับไปบทเรียนหลัก');
+    if(p[i].key==='login') out.push('เตรียมใบงาน Offline / QR บทเรียนสั้น สำหรับผู้เรียนที่เข้าอินเทอร์เน็ตได้น้อย');
+    if(p[i].key==='late') out.push('ใช้เพื่อนช่วยเพื่อนและเช็กลิสต์งานค้าง เพื่อลดงานล่าช้าสะสม');
+    if(p[i].key==='wellbeing') out.push('พูดคุยให้คำปรึกษา ลดความกดดัน และตั้งเป้าหมายเล็กที่ทำได้จริง');
+  }
+  if(!out.length) out.push('ติดตามตามปกติ ให้คำชมและกิจกรรมท้าทายเพื่อรักษาแรงจูงใจ');
+  if(s.support&&s.support!=='ทั่วไป') out.push('ปรับสื่อและวิธีช่วยเหลือให้เหมาะกับกลุ่ม: '+s.support);
+  return out.slice(0,5);
+}
+function showTab(id){currentTab=id; document.querySelectorAll('.section').forEach(function(s){s.classList.toggle('active',s.id===id)}); document.querySelectorAll('.tab').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-tab')===id)}); render()}
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(){showTab(b.getAttribute('data-tab'))})});
+function saveAll(){localStorage.setItem(LS_ST,JSON.stringify(students));localStorage.setItem(LS_HP,JSON.stringify(helps));toast('บันทึกข้อมูลแล้ว')}
+function autoSave(){localStorage.setItem(LS_ST,JSON.stringify(students));localStorage.setItem(LS_HP,JSON.stringify(helps))}
+function loadAll(){try{students=JSON.parse(localStorage.getItem(LS_ST)||'[]');helps=JSON.parse(localStorage.getItem(LS_HP)||'[]')}catch(e){students=[];helps=[]} byId('helpDate').value=today(); if(!students.length) loadDemo(false); render()}
+function clearAll(){if(confirm('ต้องการล้างข้อมูลทั้งหมดหรือไม่?')){students=[];helps=[];autoSave();render();toast('ล้างข้อมูลแล้ว')}}
+function loadDemo(show){students=[
+{id:uid(),name:'ด.ญ.ปาริฉัตร ใจดี',room:'ม.4/1',support:'อินเทอร์เน็ตไม่พร้อม',attend:72,assign:45,score:48,login:1,late:6,well:2,pre:35,post:52,note:'อยู่ไกลโรงเรียน เข้าเน็ตได้เฉพาะบางวัน'},
+{id:uid(),name:'ด.ช.ธนากร ศึกษา',room:'ม.4/1',support:'ทั่วไป',attend:94,assign:88,score:76,login:5,late:0,well:4,pre:55,post:78,note:'มีความก้าวหน้าดี'},
+{id:uid(),name:'ด.ญ.มีนา แสงทอง',room:'ม.4/2',support:'อ่านไม่คล่อง',attend:86,assign:58,score:42,login:3,late:4,well:3,pre:28,post:49,note:'ต้องการสื่ออ่านง่ายและภาพประกอบ'},
+{id:uid(),name:'ด.ช.นที วงศ์ดี',room:'ม.4/2',support:'ขาดโอกาสทางเศรษฐกิจ',attend:61,assign:35,score:39,login:0,late:9,well:2,pre:22,post:38,note:'เสี่ยงสูง ต้องติดตามใกล้ชิด'},
+{id:uid(),name:'ด.ญ.อริสา พัฒนา',room:'ม.5/1',support:'เด็กย้ายเข้า/ต่างภาษา',attend:80,assign:68,score:58,login:2,late:3,well:3,pre:41,post:63,note:'มีปัญหาคำศัพท์ไทยเชิงวิชาการ'},
+{id:uid(),name:'ด.ช.ภูมิภัทร เรียนรู้',room:'ม.5/1',support:'ทั่วไป',attend:98,assign:95,score:87,login:6,late:0,well:5,pre:66,post:90,note:'สามารถเป็น peer tutor ได้'}
+];helps=[{id:uid(),sid:students[0].id,type:'ให้สื่อ Offline',date:today(),owner:'ครูที่ปรึกษา',status:'กำลังดำเนินการ',outcome:1,note:'แจกใบงานสรุปและนัดส่งผ่านครูประจำชั้น'},{id:uid(),sid:students[3].id,type:'ติดต่อผู้ปกครอง',date:today(),owner:'ครูประจำวิชา',status:'วางแผน',outcome:0,note:'นัดคุยเพื่อแก้ปัญหาการขาดเรียน'}]; autoSave(); if(show!==false) toast('โหลดข้อมูลตัวอย่างแล้ว'); render()}
+function resetForm(){['name','room','note','editId'].forEach(function(id){byId(id).value=''});byId('support').value='ทั่วไป';byId('attend').value=85;byId('assign').value=80;byId('score').value=70;byId('login').value=3;byId('late').value=1;byId('well').value=3;byId('pre').value=40;byId('post').value=60}
+function readForm(){return {id:byId('editId').value||uid(),name:byId('name').value.trim()||'ไม่ระบุชื่อ',room:byId('room').value.trim()||'ไม่ระบุห้อง',support:byId('support').value,attend:clamp(byId('attend').value,0,100),assign:clamp(byId('assign').value,0,100),score:clamp(byId('score').value,0,100),login:clamp(byId('login').value,0,20),late:clamp(byId('late').value,0,20),well:clamp(byId('well').value,1,5),pre:clamp(byId('pre').value,0,100),post:clamp(byId('post').value,0,100),note:byId('note').value.trim()}}
+function addStudent(){var s=readForm();var idx=students.findIndex(function(x){return x.id===s.id});if(idx>=0)students[idx]=s;else students.push(s);autoSave();resetForm();render();toast('บันทึกผู้เรียนแล้ว')}
+function editStudent(id){var s=students.find(function(x){return x.id===id});if(!s)return;showTab('data');byId('editId').value=s.id;byId('name').value=s.name;byId('room').value=s.room;byId('support').value=s.support;byId('attend').value=s.attend;byId('assign').value=s.assign;byId('score').value=s.score;byId('login').value=s.login;byId('late').value=s.late;byId('well').value=s.well;byId('pre').value=s.pre||0;byId('post').value=s.post||0;byId('note').value=s.note||'';window.scrollTo({top:0,behavior:'smooth'})}
+function delStudent(id){if(!confirm('ลบผู้เรียนนี้หรือไม่?'))return;students=students.filter(function(s){return s.id!==id});helps=helps.filter(function(h){return h.sid!==id});autoSave();render();toast('ลบแล้ว')}
+function filtered(){var q=(byId('search')?byId('search').value:'').toLowerCase();var rf=byId('riskFilter')?byId('riskFilter').value:'all';return students.filter(function(s){var r=scoreRisk(s);var text=(s.name+' '+s.room+' '+s.support+' '+s.note).toLowerCase();return (!q||text.indexOf(q)>=0)&&(rf==='all'||r.level===rf)}).sort(function(a,b){return scoreRisk(b).score-scoreRisk(a).score})}
+function renderDashboard(){var risks=students.map(scoreRisk);byId('kTotal').textContent=students.length;byId('kRisk').textContent=risks.filter(function(r){return r.level==='high'||r.level==='critical'}).length;byId('kAttend').textContent=pct(avg(students.map(function(s){return s.attend})));byId('kScore').textContent=Math.round(avg(students.map(function(s){return s.score})));
+ var levels=[['ต่ำ','low'],['ปานกลาง','medium'],['สูง','high'],['วิกฤต','critical']];var max=Math.max(1,students.length);byId('riskChart').innerHTML=levels.map(function(l){var c=risks.filter(function(r){return r.level===l[1]}).length;return '<div class="chartrow"><b>'+l[0]+'</b><div class="chartbar"><span style="width:'+(c/max*100)+'%"></span></div><b>'+c+'</b></div>'}).join('');
+ var top=students.slice().sort(function(a,b){return scoreRisk(b).score-scoreRisk(a).score}).slice(0,5);byId('priority').innerHTML=top.map(function(s,i){var r=scoreRisk(s);return '<div class="rec"><b>'+(i+1)+'. '+esc(s.name)+'</b> <span class="small">'+esc(s.room)+'</span><br>'+riskPill(r)+'<div class="small">'+esc(recs(s)[0])+'</div></div>'}).join('')||'<p class="small">ยังไม่มีข้อมูล</p>';
+ var count={};students.forEach(function(s){var p=scoreRisk(s).parts[0]; if(p)count[p.label]=(count[p.label]||0)+1});var fs=Object.keys(count).sort(function(a,b){return count[b]-count[a]}).slice(0,5);byId('factors').innerHTML=fs.map(function(k){return '<div class="chartrow"><b>'+esc(k)+'</b><div class="chartbar"><span style="width:'+(count[k]/max*100)+'%"></span></div><b>'+count[k]+'</b></div>'}).join('')||'<p class="small">ยังไม่มีข้อมูล</p>';
+ var improved=helps.filter(function(h){return Number(h.outcome)>0}).length;byId('helpSummary').innerHTML='<p><b>'+helps.length+'</b> แผนช่วยเหลือที่บันทึก</p><p><b>'+improved+'</b> รายการมีแนวโน้มดีขึ้น</p><p><b>'+helps.filter(function(h){return h.status==='ติดตามผลแล้ว'}).length+'</b> รายการติดตามผลแล้ว</p>'}
+function renderRows(){var tb=byId('rows');if(!tb)return;var arr=filtered();tb.innerHTML=arr.map(function(s){var r=scoreRisk(s);var cls=r.level==='critical'?'critbar':r.level==='high'?'highbar':r.level==='medium'?'midbar':'';return '<tr><td><b>'+esc(s.name)+'</b><div class="small">'+esc(s.support)+' · '+esc(s.note)+'</div></td><td>'+esc(s.room)+'</td><td><b>'+pct(s.attend)+'</b>'+bar(s.attend,s.attend<65?'highbar':s.attend<85?'midbar':'')+'</td><td><b>'+pct(s.assign)+'</b>'+bar(s.assign,s.assign<55?'highbar':s.assign<75?'midbar':'')+'</td><td><b>'+Math.round(s.score)+'</b>'+bar(s.score,s.score<50?'highbar':s.score<70?'midbar':'')+'</td><td>'+s.login+' ครั้ง</td><td>'+riskPill(r)+'</td><td>'+esc(recs(s)[0])+'</td><td><button onclick="selectStudent(\''+s.id+'\')">วิเคราะห์</button> <button onclick="editStudent(\''+s.id+'\')">แก้ไข</button> <button class="danger" onclick="delStudent(\''+s.id+'\')">ลบ</button></td></tr>'}).join('')||'<tr><td colspan="9" class="small">ยังไม่มีข้อมูล</td></tr>'}
+function renderSelects(){var opts=students.map(function(s){return '<option value="'+esc(s.id)+'">'+esc(s.name)+' ('+esc(s.room)+')</option>'}).join('');['studentSelect','helpStudent'].forEach(function(id){var el=byId(id);if(!el)return;var old=el.value;el.innerHTML=opts;if(students.some(function(s){return s.id===old}))el.value=old});}
+function selectStudent(id){showTab('student');byId('studentSelect').value=id;renderProfile()}
+function renderProfile(){var el=byId('studentSelect');var pc=byId('profileCard');if(!students.length){pc.innerHTML='<p class="small">ยังไม่มีข้อมูลผู้เรียน</p>';byId('profileFactors').innerHTML='';byId('profileRecs').innerHTML='';byId('profileTimeline').innerHTML='';return}var s=students.find(function(x){return x.id===el.value})||students[0];el.value=s.id;var r=scoreRisk(s);var gain=(Number(s.post||0)-Number(s.pre||0));pc.innerHTML='<div class="profiletop"><div class="avatar">'+esc((s.name||'?').charAt(0))+'</div><div><h3 style="margin:0">'+esc(s.name)+'</h3><div class="small">'+esc(s.room)+' · '+esc(s.support)+'</div>'+riskPill(r)+'</div></div><br><div class="risknum">'+r.score+'</div>'+bar(r.score,r.level==='critical'?'critbar':r.level==='high'?'highbar':r.level==='medium'?'midbar':'')+'<p>Risk Score /100</p><p><b>Pre-test:</b> '+(s.pre||0)+' | <b>Post-test:</b> '+(s.post||0)+' | <b>พัฒนา:</b> '+(gain>=0?'+':'')+gain+'</p><p class="small">'+esc(s.note||'ไม่มีหมายเหตุ')+'</p>';
+ byId('profileFactors').innerHTML=r.parts.map(function(p){return '<div class="factor"><b>'+esc(p.label)+'</b>'+bar(p.value,p.value>70?'highbar':p.value>45?'midbar':'')+'<span class="small">'+esc(p.raw)+'</span></div>'}).join('');byId('profileRecs').innerHTML=recs(s).map(function(x){return '<div class="rec">✅ '+esc(x)+'</div>'}).join('');var hs=helps.filter(function(h){return h.sid===s.id}).sort(function(a,b){return String(b.date).localeCompare(String(a.date))});byId('profileTimeline').innerHTML=hs.map(function(h){return '<div class="timeline"><b>'+esc(h.date)+' · '+esc(h.type)+'</b><div class="small">'+esc(h.status)+' · '+outcomeText(h.outcome)+'</div><div>'+esc(h.note)+'</div></div>'}).join('')||'<p class="small">ยังไม่มีประวัติการช่วยเหลือ</p>'}
+function quickHelp(){var id=byId('studentSelect').value;if(!id)return;var s=students.find(function(x){return x.id===id});showTab('help');byId('helpStudent').value=id;byId('helpNote').value=recs(s)[0];byId('helpType').value=recs(s)[0].indexOf('Offline')>=0?'ให้สื่อ Offline':recs(s)[0].indexOf('ผู้ปกครอง')>=0?'ติดต่อผู้ปกครอง':recs(s)[0].indexOf('ติว')>=0?'ติวเสริมรายบุคคล':'เพื่อนช่วยเพื่อน'}
+function addHelp(){if(!students.length){toast('ยังไม่มีข้อมูลผู้เรียน');return}helps.push({id:uid(),sid:byId('helpStudent').value,type:byId('helpType').value,date:byId('helpDate').value||today(),owner:byId('owner').value||'ครูที่ปรึกษา',status:byId('status').value,outcome:Number(byId('outcome').value),note:byId('helpNote').value});byId('helpNote').value='';byId('outcome').value='0';autoSave();render();toast('บันทึกแผนช่วยเหลือแล้ว')}
+function outcomeText(v){v=Number(v);if(v===2)return'ดีขึ้นชัดเจน';if(v===1)return'ดีขึ้นเล็กน้อย';if(v===-1)return'ยังไม่ดีขึ้น';return'ยังไม่ประเมิน'}
+function renderHelp(){var tb=byId('helpRows');if(!tb)return;tb.innerHTML=helps.slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).map(function(h){var s=students.find(function(x){return x.id===h.sid})||{};return '<tr><td>'+esc(h.date)+'</td><td><b>'+esc(s.name||'ไม่พบข้อมูล')+'</b><div class="small">'+esc(s.room||'')+'</div></td><td>'+esc(h.type)+'</td><td>'+esc(h.owner)+'</td><td>'+esc(h.status)+'</td><td>'+outcomeText(h.outcome)+'</td><td>'+esc(h.note)+'</td><td><button class="danger" onclick="delHelp(\''+h.id+'\')">ลบ</button></td></tr>'}).join('')||'<tr><td colspan="8" class="small">ยังไม่มีแผนช่วยเหลือ</td></tr>'}
+function delHelp(id){helps=helps.filter(function(h){return h.id!==id});autoSave();render();toast('ลบแผนช่วยเหลือแล้ว')}
+function makeReport(){var risks=students.map(scoreRisk);var high=risks.filter(function(r){return r.level==='high'||r.level==='critical'}).length;var crit=risks.filter(function(r){return r.level==='critical'}).length;var med=risks.filter(function(r){return r.level==='medium'}).length;var low=risks.filter(function(r){return r.level==='low'}).length;var improved=helps.filter(function(h){return Number(h.outcome)>0}).length;var pre=avg(students.map(function(s){return s.pre||0}));var post=avg(students.map(function(s){return s.post||0}));var top=students.slice().sort(function(a,b){return scoreRisk(b).score-scoreRisk(a).score})[0];var text='ชื่อโครงการ: EqualLearn AI Dashboard\nสาขา: นวัตกรรมการศึกษาเพื่อความเท่าเทียมตาม SDG 4\n\nที่มาและความสำคัญ:\nผู้เรียนมีพื้นฐาน โอกาส และข้อจำกัดไม่เท่ากัน เช่น การเข้าเรียนไม่สม่ำเสมอ ไม่มีอินเทอร์เน็ต ส่งงานไม่ครบ คะแนนต่ำ หรือมีสุขภาวะ/แรงจูงใจต่ำ หากครูพบปัญหาช้า ผู้เรียนอาจเรียนไม่ทันและเสี่ยงหลุดจากระบบการเรียนรู้ จึงพัฒนาเว็บแอปที่ช่วยตรวจจับความเสี่ยงตั้งแต่ระยะแรกและแนะนำการช่วยเหลือเฉพาะบุคคล\n\nวัตถุประสงค์:\n1. วิเคราะห์ความเสี่ยงของผู้เรียนรายบุคคลด้วย AI/ML Concept\n2. ช่วยครูเห็นผู้เรียนที่ควรได้รับการช่วยเหลือก่อน\n3. แนะนำ Intervention ที่เหมาะกับสาเหตุของปัญหา\n4. ติดตามผลและแสดงตัวชี้วัดเพื่อพัฒนาความเท่าเทียมทางการศึกษา\n\nวิธีการทำงานของระบบ:\nผู้ใช้กรอกข้อมูลการเข้าเรียน การส่งงาน คะแนน การเข้าใช้งานระบบ งานล่าช้า สุขภาวะ และคะแนนก่อน-หลังเรียน ระบบคำนวณ Equity Risk Score 0–100 แบ่งเป็นระดับต่ำ ปานกลาง สูง และวิกฤต พร้อม Explainable Factors เพื่อระบุสาเหตุที่ทำให้เสี่ยง และสร้างคำแนะนำ เช่น ติวเสริมรายบุคคล เพื่อนช่วยเพื่อน ติดต่อผู้ปกครอง ให้สื่อ Offline หรือปรับใบงานตามระดับ\n\nผลลัพธ์จากข้อมูลในต้นแบบ:\n- ผู้เรียนทั้งหมด: '+students.length+' คน\n- เสี่ยงระดับวิกฤต: '+crit+' คน\n- เสี่ยงสูง/วิกฤต: '+high+' คน\n- เสี่ยงปานกลาง: '+med+' คน\n- เสี่ยงต่ำ: '+low+' คน\n- เข้าเรียนเฉลี่ย: '+pct(avg(students.map(function(s){return s.attend})))+'\n- คะแนนเฉลี่ย: '+Math.round(avg(students.map(function(s){return s.score})))+'/100\n- คะแนน Pre-test เฉลี่ย: '+Math.round(pre)+'\n- คะแนน Post-test เฉลี่ย: '+Math.round(post)+'\n- พัฒนาการเฉลี่ย: '+(Math.round(post-pre)>=0?'+':'')+Math.round(post-pre)+' คะแนน\n- แผนช่วยเหลือที่บันทึก: '+helps.length+' รายการ\n- แผนที่มีแนวโน้มดีขึ้น: '+improved+' รายการ\n'+(top?'\nผู้เรียนที่ควรติดตามก่อน: '+top.name+' ('+scoreRisk(top).label+' '+scoreRisk(top).score+'/100)\nคำแนะนำแรก: '+recs(top)[0]:'')+'\n\nคุณค่าตาม SDG 4:\nระบบช่วยลดความเหลื่อมล้ำทางการศึกษา เพราะทำให้ครูเห็นผู้เรียนที่อาจถูกทิ้งไว้ข้างหลังอย่างรวดเร็ว และสามารถออกแบบการช่วยเหลือที่เหมาะสมกับข้อจำกัดของแต่ละคน ไม่ใช่ใช้บทเรียนหรือวิธีช่วยเหลือแบบเดียวกันทั้งหมด\n\nแผนขยายผล:\nสามารถเชื่อมต่อกับ Google Sheet, LMS, ระบบเช็คชื่อ หรือแบบทดสอบออนไลน์ และเมื่อมีข้อมูลย้อนหลังมากขึ้นสามารถพัฒนาเป็นโมเดล ML จริง เช่น Logistic Regression, Random Forest หรือ XGBoost เพื่อเพิ่มความแม่นยำในการพยากรณ์ความเสี่ยง'; byId('reportText').textContent=text; return text}
+function copyReport(){var text=byId('reportText').textContent;if(!text||text.indexOf('กด')===0)text=makeReport();if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast('คัดลอกรายงานแล้ว')},function(){fallbackCopy(text)})}else fallbackCopy(text)}
+function fallbackCopy(text){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);toast('คัดลอกรายงานแล้ว')}
+function toCSV(rows){return rows.map(function(row){return row.map(function(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"'}).join(',')}).join('\n')}
+function download(name,text,type){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'text/plain;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},500)}
+function exportCSV(){var head=['name','room','support','attend','assign','score','login','late','well','pre','post','note','riskScore','riskLevel'];var rows=students.map(function(s){var r=scoreRisk(s);return [s.name,s.room,s.support,s.attend,s.assign,s.score,s.login,s.late,s.well,s.pre,s.post,s.note,r.score,r.label]});download('equallearn_students.csv',toCSV([head].concat(rows)),'text/csv;charset=utf-8')}
+function exportHelpCSV(){var head=['date','student','room','type','owner','status','outcome','note'];var rows=helps.map(function(h){var s=students.find(function(x){return x.id===h.sid})||{};return [h.date,s.name,s.room,h.type,h.owner,h.status,outcomeText(h.outcome),h.note]});download('equallearn_interventions.csv',toCSV([head].concat(rows)),'text/csv;charset=utf-8')}
+function downloadTemplate(){download('equallearn_template.csv','name,room,support,attend,assign,score,login,late,well,pre,post,note\nด.ญ.ตัวอย่าง,ม.4/1,อินเทอร์เน็ตไม่พร้อม,72,45,48,1,6,2,35,52,เข้าเน็ตได้บางวัน','text/csv;charset=utf-8')}
+function parseCSV(text){var rows=[],row=[],cur='',q=false;for(var i=0;i<text.length;i++){var c=text[i],n=text[i+1];if(c==='"'&&q&&n==='"'){cur+='"';i++}else if(c==='"'){q=!q}else if(c===','&&!q){row.push(cur);cur=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&n==='\n')i++;row.push(cur);if(row.some(function(x){return x.trim()!==''}))rows.push(row);row=[];cur=''}else cur+=c}row.push(cur);if(row.some(function(x){return x.trim()!==''}))rows.push(row);return rows}
+function importCSV(e){var file=e.target.files[0];if(!file)return;var reader=new FileReader();reader.onload=function(){var rows=parseCSV(reader.result);if(rows.length<2){toast('ไฟล์ไม่มีข้อมูล');return}var head=rows.shift().map(function(h){return h.trim()});function get(row,k){var i=head.indexOf(k);return i>=0?row[i]:''}rows.forEach(function(row){students.push({id:uid(),name:get(row,'name')||'ไม่ระบุชื่อ',room:get(row,'room')||get(row,'className')||'ไม่ระบุห้อง',support:get(row,'support')||'ทั่วไป',attend:clamp(get(row,'attend')||get(row,'attendance'),0,100),assign:clamp(get(row,'assign')||get(row,'assignments'),0,100),score:clamp(get(row,'score'),0,100),login:clamp(get(row,'login')||get(row,'logins'),0,20),late:clamp(get(row,'late'),0,20),well:clamp(get(row,'well')||get(row,'wellbeing'),1,5),pre:clamp(get(row,'pre'),0,100),post:clamp(get(row,'post'),0,100),note:get(row,'note')||get(row,'notes')||''})});autoSave();render();toast('นำเข้า CSV แล้ว')};reader.readAsText(file,'utf-8');e.target.value=''}
+function render(){renderDashboard();renderRows();renderSelects();renderProfile();renderHelp()}
+loadAll();
+</script>
+</body>
+</html>
